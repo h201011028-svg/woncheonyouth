@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>원천교회 청년부</title>
+  <style>
+    :root {
+      --primary: #6d28d9;
+      --primary-light: #8b5cf6;
+      --bg: #f8f7fc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 24px rgba(0,0,0,0.06);
+    }
+
+    /* 인트로(오늘의 말씀) 화면 */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(rgba(15, 23, 20, 0.52), rgba(15, 23, 20, 0.68)),
+                  url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 20px 32px;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    .intro-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      opacity: 0.92;
+      font-weight: 500;
+    }
+    .intro-center {
+      text-align: center;
+      padding: 0 12px;
+    }
+    .intro-verse {
+      font-family: Georgia, "Batang", "Nanum Myeongjo", serif;
+      font-size: 21px;
+      line-height: 1.65;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      word-break: keep-all;
+    }
+    .intro-ref {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+    .intro-msg-box {
+      background: rgba(20, 25, 22, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-break: keep-all;
+      margin-bottom: 14px;
+    }
+    .btn-full-passage {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .intro-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .intro-tap-hint {
+      font-size: 12px;
+      opacity: 0.72;
+    }
+    .btn-hide-today {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #f3f4f6;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* 메인 앱 화면 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 18px 12px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid #f0eef6;
+    }
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--primary-light);
+    }
+    .btn-today-verse {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main { padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* 표어 배너 */
+    .hero-card {
+      background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 60%, #6d28d9 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 20px rgba(109, 40, 217, 0.22);
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.2);
+    }
+    .hero-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+    .hero-verse {
+      font-size: 12.5px;
+      line-height: 1.5;
+      opacity: 0.92;
+      word-break: keep-all;
+    }
+
+    /* 공지 바 */
+    .notice-bar {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 8px;
+    }
+    .notice-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #78350f;
+    }
+    .notice-tag {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* 공통 카드 */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      border: 1px solid #f1eff7;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-more {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-weight: 600;
+    }
+
+    /* 섬김이 2칸 */
+    .servant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .servant-box {
+      background: #f8f9fc;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .servant-role {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .servant-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    /* 주중 말씀 챌린지 */
+    .quiz-card {
+      background: linear-gradient(135deg, #111827, #1e293b);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      overflow: hidden;
+    }
+    .quiz-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .quiz-sub { font-size: 11.5px; color: #fbbf24; font-weight: 700; }
+    .quiz-title { font-size: 15px; font-weight: 700; }
+    .btn-quiz {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 10px;
+      font-size: 12px;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 16s linear infinite;
+    }
+    .chip-done {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+      font-weight: 600;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* 2x2 핵심 메뉴 */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .menu-item {
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid transparent;
+      transition: transform 0.12s;
+    }
+    .menu-item:active { transform: scale(0.97); }
+    .menu-icon {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px;
+    }
+    .menu-title { font-size: 14.5px; font-weight: 800; }
+    .menu-desc { font-size: 11.5px; color: #4b5563; line-height: 1.35; }
+    .m-green { background: #ecfdf5; border-color: #a7f3d0; }
+    .m-green .menu-icon { background: #10b981; }
+    .m-blue { background: #eff6ff; border-color: #bfdbfe; }
+    .m-blue .menu-icon { background: #3b82f6; }
+    .m-amber { background: #fffbeb; border-color: #fde68a; }
+    .m-amber .menu-icon { background: #f59e0b; }
+    .m-pink { background: #fdf2f8; border-color: #fbcfe8; }
+    .m-pink .menu-icon { background: #ec4899; }
+
+    /* 생일자 카드 */
+    .bday-card {
+      background: linear-gradient(135deg, #fff1f2, #fffbeb);
+      border: 1px solid #fecdd3;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .bday-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .bday-chip {
+      background: #fff;
+      border: 1px solid #fda4af;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9f1239;
+    }
+    .bday-date { color: #e11d48; font-size: 11.5px; margin-left: 3px; font-weight: 600; }
+
+    /* 미니게임 배너 */
+    .game-banner {
+      background: linear-gradient(135deg, #6366f1, #9333ea);
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .game-title { font-size: 14px; font-weight: 800; margin-bottom: 2px; }
+    .game-desc { font-size: 11.5px; opacity: 0.9; }
+    .btn-game {
+      background: #fff;
+      color: #6d28d9;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 푸터 */
+    footer {
+      padding: 20px 16px 36px;
+      text-align: center;
+    }
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .social-btn {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      color: #374151;
+      cursor: pointer;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.52);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px 28px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-close {
+      background: #f3f4f6;
+      border: none;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .drive-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px;
+      border-radius: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      text-decoration: none;
+      color: #111827;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .plan-row {
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8f9fc;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .plan-row strong { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 오늘의 말씀 인트로 화면 -->
+  <div id="intro-screen" onclick="closeIntro()">
+    <div class="intro-top">
+      <span id="intro-date">2026. 12. 21</span>
+      <span>원천교회 청년부</span>
+    </div>
+    <div class="intro-center">
+      <div class="intro-verse" id="intro-verse-text"></div>
+      <div class="intro-ref" id="intro-verse-ref"></div>
+      <div class="intro-msg-box" id="intro-msg"></div>
+      <button class="btn-full-passage" onclick="event.stopPropagation(); openFullPassageModal();">오늘의 본문 전체보기</button>
+    </div>
+    <div class="intro-bottom">
+      <span class="intro-tap-hint">화면을 탭하면 홈으로 이동합니다</span>
+      <button class="btn-hide-today" onclick="event.stopPropagation(); hideIntroToday();">오늘 하루 보지 않기</button>
+    </div>
+  </div>
+
+  <!-- 2. 메인 헤더 -->
+  <header>
+    <div class="header-title">
+      <span class="dot"></span>
+      <span>원천 청년부에 오신 걸 환영합니다</span>
+    </div>
+    <button class="btn-today-verse" onclick="openIntro()">☀️ 오늘의 말씀</button>
+  </header>
+
+  <!-- 3. 메인 콘텐츠 -->
+  <main>
+    <!-- 표어 배너 -->
+    <section class="hero-card">
+      <div class="hero-badges">
+        <span class="badge">2026 청년부 표어</span>
+        <span class="badge" id="season-badge">성탄절 둘째주일</span>
+      </div>
+      <div class="hero-title">새로운 도전, 믿음으로 한 걸음 더</div>
+      <div class="hero-verse">
+        “보라 내가 새 일을 행하리니 이제 나타낼 것이라 너희가 그것을 알지 못하겠느냐 반드시 내가 광야에 길을 사막에 강을 내리니” (이사야 43:19)
+      </div>
+    </section>
+
+    <!-- 한 줄 공지 -->
+    <div class="notice-bar" onclick="openModal('공지사항', '<p style=\'font-size:15px;font-weight:700;margin-bottom:8px;\'>원천 청년부 전용 APP이 신설되었습니다!</p><p style=\'font-size:13.5px;color:#4b5563;line-height:1.6;\'>언제 어디서나 오늘의 말씀, 예배 섬김이, 찬양 콘티, 생일자 축하, 사진첩을 편리하게 확인해 보세요.</p>')">
+      <div class="notice-left">
+        <span class="notice-tag">📢 공지</span>
+        <span>원천 청년부 전용 APP이 신설되었습니다!</span>
+      </div>
+      <span>›</span>
+    </div>
+
+    <!-- 이번 주일 예배 섬김이 -->
+    <section class="card">
+      <div class="card-head">
+        <div class="card-title">📖 <span id="servant-month-label">2027년 1월</span> 예배 섬김이</div>
+        <button class="link-more" onclick="openPlanModal()">전체보기 ›</button>
+      </div>
+      <div class="servant-grid">
+        <div class="servant-box">
+          <div class="servant-role" id="servant-date-label">대표기도 (1/3)</div>
+          <div class="servant-name" id="servant-prayer-name">부장님</div>
+        </div>
+        <div class="servant-box">
+          <div class="servant-role">성경봉독 (본문 미정)</div>
+          <div class="servant-name">담당 미정</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주중 말씀 복습 챌린지 -->
+    <section class="quiz-card">
+      <div class="quiz-top">
+        <div>
+          <div class="quiz-sub">🏅 주중 말씀 복습 챌린지</div>
+          <div class="quiz-title">이번 주 말씀 퀴즈</div>
+        </div>
+        <button class="btn-quiz" onclick="openQuizModal()">도전하기 →</button>
+      </div>
+      <div class="marquee-wrap">
+        <div class="marquee-inner">
+          <span class="chip-done">✨ 함께 도전해요</span>
+          <span class="chip-done">✨ 매일성경 묵상</span>
+          <span class="chip-done">✨ 원천 청년부</span>
+          <span class="chip-done">✨ 함께 도전해요</span>
+          <span class="chip-done">✨ 매일성경 묵상</span>
+          <span class="chip-done">✨ 원천 청년부</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 핵심 메뉴 2x2 -->
+    <section class="menu-grid">
+      <div class="menu-item m-green" onclick="openPraiseModal()">
+        <div class="menu-icon">🎵</div>
+        <div>
+          <div class="menu-title">찬양 바로가기</div>
+          <div class="menu-desc">예배찬양 · 특송 · 여는찬양</div>
+        </div>
+      </div>
+      <div class="menu-item m-blue" onclick="openPlanModal()">
+        <div class="menu-icon">📅</div>
+        <div>
+          <div class="menu-title">이번 달 청년부</div>
+          <div class="menu-desc">주차별 예배 및 행사 안내</div>
+        </div>
+      </div>
+      <div class="menu-item m-amber" onclick="openFullPassageModal()">
+        <div class="menu-icon">📖</div>
+        <div>
+          <div class="menu-title">성경봉독 / 기도</div>
+          <div class="menu-desc">오늘의 매일성경 본문</div>
+        </div>
+      </div>
+      <a class="menu-item m-pink" href="http://wonchon.net/main/sub/s5_3_3.htm" target="_blank" rel="noopener noreferrer">
+        <div class="menu-icon">🖼️</div>
+        <div>
+          <div class="menu-title">활동 사진첩</div>
+          <div class="menu-desc">함께한 은혜의 순간들</div>
+        </div>
+      </a>
+    </section>
+
+    <!-- 이달의 생일자 -->
+    <section class="bday-card">
+      <div class="card-head" style="margin-bottom:4px;">
+        <div class="card-title">🎂 <span id="bday-month-title">1월</span> 생일을 진심으로 축하합니다! 🎉</div>
+        <span class="badge" style="background:#ffe4e6;color:#e11d48;" id="bday-count">총 0명</span>
+      </div>
+      <div class="bday-list" id="bday-list"></div>
+    </section>
+
+    <!-- 미니게임 배너 -->
+    <section class="game-banner">
+      <div>
+        <div class="game-title">🎮 기록 깨기 미니게임 5종!</div>
+        <div class="game-desc">면류관 · 비둘기 · 바벨탑 · 블록핏 · 타자</div>
+      </div>
+      <button class="btn-game" onclick="openModal('미니게임', '<p style=\'font-size:14px;line-height:1.6;\'>청년부 지체들과 함께 즐기는 성경 미니게임은 추후 업데이트될 예정입니다! 기대해 주세요 🙌</p>')">게임하기 →</button>
+    </section>
+  </main>
+
+  <!-- 4. 하단 푸터 -->
+  <footer>
+    <div class="social-row">
+      <a class="social-btn" href="http://wonchon.net" target="_blank" rel="noopener noreferrer" title="홈페이지">🌐</a>
+      <a class="social-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" title="유튜브">▶️</a>
+      <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="인스타그램">📷</a>
+      <button class="social-btn" onclick="openModal('알림 설정', '<p style=\'font-size:13.5px;color:#4b5563;line-height:1.6;\'>브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 눌러 앱처럼 편하게 사용해 보세요.</p>')" title="알림">🔔</button>
+    </div>
+    <div class="footer-copy">원천교회 청년부 ♥</div>
+  </footer>
+
+  <!-- 공통 모달 -->
+  <div class="modal-backdrop" id="modal-backdrop" onclick="closeModal()">
+    <div class="modal-sheet" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <div class="modal-title" id="modal-title">제목</div>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 생일자 명단 (노대성 님 1월 반영)
+    const BIRTHDAYS = [
+      { name: "강다원", month: 5, day: 10 }, { name: "강호현", month: 1, day: 8 },
+      { name: "김동현", month: 4, day: 11 }, { name: "김승호", month: 1, day: 28 },
+      { name: "김예진", month: 10, day: 24 }, { name: "노유민", month: 12, day: 16 },
+      { name: "노하진", month: 3, day: 13 }, { name: "백지원", month: 9, day: 15 },
+      { name: "백지호", month: 9, day: 2 }, { name: "선우지수", month: 11, day: 6 },
+      { name: "안제영", month: 7, day: 4 }, { name: "안제은", month: 11, day: 6 },
+      { name: "오성현", month: 7, day: 1 }, { name: "우정훈", month: 1, day: 1 },
+      { name: "우정원", month: 4, day: 30 }, { name: "윤주영", month: 3, day: 28 },
+      { name: "윤찬영", month: 10, day: 21 }, { name: "이신희", month: 4, day: 29 },
+      { name: "조현아", month: 9, day: 17 }, { name: "최가은", month: 12, day: 17 },
+      { name: "노대성", month: 1, day: 23 }, { name: "김광연", month: 1, day: 22 }
+    ];
+
+    // 2. 2027년 1월 연간계획 및 섬김이 샘플 (시트 기반)
+    const PLAN_2027_JAN = [
+      { date: "1/3", season: "성탄절 둘째주일", topic: "신앙의 기본 바로서기", activity: "맨투맨 심방 (상반기)", prayer: "부장님" },
+      { date: "1/10", season: "주현절 첫째주일", topic: "신앙의 기본 바로서기", activity: "1) 등반 축하 2) 생일자 축하 3) 사업 설명회", prayer: "지수" },
+      { date: "1/17", season: "둘째주일", topic: "신앙의 기본 바로서기", activity: "1) 1부 특송 2) 설문조사 3) 겨울수련회 회의", prayer: "교역자" },
+      { date: "1/24", season: "셋째주일", topic: "신앙의 기본 바로서기", activity: "겨울수련회 준비", prayer: "예진" },
+      { date: "1/31", season: "넷째주일", topic: "신앙의 기본 바로서기", activity: "1) 겨울수련회 2) 생일자 축하", prayer: "교역자" }
+    ];
+
+    // 3. 오늘의 말씀 데이터 (2026년 12월 21일 / 2027년 1월 1일 새번역)
+    const PASSAGES = {
+      "2026-12-21": {
+        ref: "이사야 57:14-21 (새번역)",
+        shortText: "나는 높고 거룩한 곳에 살지만, 마음이 통회하고 겸손한 사람과도 함께 살면서, 겸손한 사람의 영을 소생시키고, 통회하는 사람의 마음을 소생시킨다.",
+        shortRef: "— 이사야 57:15",
+        msg: "오늘 하루도 주님 안에서 겸손하고 평안한 발걸음이 되길 기도합니다.",
+        full: `14. 주님께서 말씀하신다. "길을 닦고, 길을 닦아서, 그 길을 곧게 하여라. 나의 백성이 갈 길에서 거치는 것을 다 치워라."\n15. 지극히 높으시며, 영원히 살아 계시며, 그 이름이 거룩하신 분께서 이렇게 말씀하신다. "나는 높고 거룩한 곳에 살지만, 마음이 통회하고 겸손한 사람과도 함께 살면서, 겸손한 사람의 영을 소생시키고, 통회하는 사람의 마음을 소생시킨다.\n16. 내가 영원히 다투지 않으며, 내가 끝없이 노여워하지 않겠다. 그렇게 하면, 내가 만든 숨결과 생명이 내 앞에서 쇠약해질 것이다.\n17. 그들이 탐욕으로 죄를 지었기 때문에, 내가 노하여 그들을 치고, 내가 분노하여 내 얼굴을 그들에게서 숨겼다. 그런데도 그들은 여전히 반역하여, 제 마음대로 돌아다녔다.\n18. 그들이 하는 짓을 내가 다 보았다. 그러나 나는 그들을 고쳐 주고 인도하여 주며, 그들과 그들 가운데서 슬퍼하는 사람들에게 다시 위로를 주며,\n19. '평화가 있어라. 먼 곳에 있는 사람에게도, 가까운 곳에 있는 사람에게도 평화가 있어라' 하고 내가 외치겠다. 내가 그들을 고쳐 주겠다." 주님께서 말씀하신다.\n20. 그러나 악인은 출렁이는 바다와 같아서 가만히 있지 못하며, 그 물결은 늘 진흙과 더러운 것을 솟구쳐 낸다.\n21. "악인에게는 평화가 없다." 나의 하나님께서 말씀하신다.`
+      },
+      "default": {
+        ref: "이사야 43:19 (새번역)",
+        shortText: "보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다.",
+        shortRef: "— 이사야 43:19",
+        msg: "새로운 도전, 믿음으로 한 걸음 더 나아가는 원천 청년부가 되길 소망합니다.",
+        full: `19. 보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다.`
+      }
+    };
+
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    const dateKey = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const todayData = PASSAGES[dateKey] || PASSAGES["default"];
+
+    // 인트로 세팅
+    document.getElementById("intro-date").innerText = `${y}. ${String(m).padStart(2,'0')}. ${String(d).padStart(2,'0')}`;
+    document.getElementById("intro-verse-text").innerText = todayData.shortText;
+    document.getElementById("intro-verse-ref").innerText = todayData.shortRef;
+    document.getElementById("intro-msg").innerText = todayData.msg;
+
+    if (localStorage.getItem("hideIntroDate") === dateKey) {
+      document.getElementById("intro-screen").style.display = "none";
+    }
+
+    function closeIntro() { document.getElementById("intro-screen").style.display = "none"; }
+    function openIntro() { document.getElementById("intro-screen").style.display = "flex"; }
+    function hideIntroToday() {
+      localStorage.setItem("hideIntroDate", dateKey);
+      closeIntro();
+    }
+
+    // 1월 생일자 렌더링 (요청에 따라 기본 1월 기준 표시)
+    const displayMonth = 1;
+    const janBdays = BIRTHDAYS.filter(b => b.month === displayMonth).sort((a, b) => a.day - b.day);
+    document.getElementById("bday-month-title").innerText = `${displayMonth}월`;
+    document.getElementById("bday-count").innerText = `총 ${janBdays.length}명`;
+    document.getElementById("bday-list").innerHTML = janBdays
+      .map(b => `<span class="bday-chip">🎂 ${b.name} <span class="bday-date">(${b.month}.${b.day})</span></span>`)
+      .join("");
+
+    // 모달 제어
+    function openModal(title, html) {
+      document.getElementById("modal-title").innerText = title;
+      document.getElementById("modal-body").innerHTML = html;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
+
+    function openFullPassageModal() {
+      openModal(todayData.ref, `<p style="font-size:14px;line-height:1.8;white-space:pre-line;color:#1f2937;">${todayData.full}</p>`);
+    }
+    function openPraiseModal() {
+      openModal("찬양 바로가기 (구글 드라이브)", `
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1E-ZwyF5zxN17vWq5f-CTvwO8dPThK_nX?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <span>1) 청년부 월별 예배찬양</span><span>↗</span>
+        </a>
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1G6s-7llt2UBSpC1rFdV8ym96qUQmclr1?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <span>2) 청년부 월별 특송</span><span>↗</span>
+        </a>
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1lgekxu5DVqF2P588cB2ecTha43ysg_7M?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <span>3) 2부 예배 여는찬양</span><span>↗</span>
+        </a>
+      `);
+    }
+    function openPlanModal() {
+      const html = PLAN_2027_JAN.map(p => `
+        <div class="plan-row">
+          <div><strong>${p.date}</strong> · ${p.season}</div>
+          <div style="margin-top:4px;">활동: ${p.activity}</div>
+          <div style="margin-top:2px;color:#4b5563;">기도: <strong>${p.prayer}</strong></div>
+        </div>
+      `).join("");
+      openModal("2027년 1월 청년부 일정 · 섬김이", html);
+    }
+    function openQuizModal() {
+      openModal("주중 말씀 복습 퀴즈", `
+        <p style="font-size:14px;font-weight:700;margin-bottom:10px;">Q. 2026년 원천교회 청년부 주제말씀은 어디일까요?</p>
+        <button class="drive-link" style="width:100%;cursor:pointer;" onclick="alert('아쉽습니다! 다시 도전해 보세요.')">1) 마태복음 5:14</button>
+        <button class="drive-link" style="width:100%;cursor:pointer;" onclick="alert('정답입니다! 이사야 43장 19절 🙌')">2) 이사야 43:19</button>
+      `);
+    }
+  </script>
+</body>
+</html>
