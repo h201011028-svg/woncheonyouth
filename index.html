@@ -4,13 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>원천교회 청년부</title>
-<link rel="manifest" href="/manifest.json" />
-
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-<meta name="apple-mobile-web-app-capable" content="yes" />
-
-<meta name="theme-color" content="#6d28d9" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#6d28d9" />
   <style>
     :root {
       --primary: #6d28d9;
@@ -116,12 +113,26 @@
       display: flex; align-items: center; justify-content: space-between;
       border-radius: 16px; padding: 14px 16px; text-decoration: none;
       font-size: 14.5px; font-weight: 700; transition: transform 0.12s;
+      border: none; cursor: pointer; font-family: inherit;
     }
     .link-tab:active { transform: scale(0.98); }
-    .link-tab-left { display: flex; align-items: center; gap: 8px; }
+    .link-tab-left { display: flex; align-items: center; gap: 6px; }
     .tab-jubo { background: #ecfeff; border: 1px solid #a5f3fc; color: #0e7490; box-shadow: 0 2px 8px rgba(8, 145, 178, 0.06); }
     .tab-yearly { background: #f5f3ff; border: 1px solid #ddd6fe; color: #5b21b6; box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06); }
     .tab-expense { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.06); }
+    .tab-install { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; box-shadow: 0 2px 8px rgba(29, 78, 216, 0.06); }
+
+    /* 하단 2칸 분할 (지출 / 어플 설치하기) */
+    .bottom-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .bottom-split-grid .link-tab {
+      padding: 13px 12px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
 
     /* 공통 카드 */
     .card {
@@ -248,6 +259,36 @@
       width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px;
       border: 1px solid #ddd6fe; background: #f5f3ff; color: #6d28d9;
       font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+
+    /* 어플 설치 안내 탭 UI */
+    .install-warn {
+      background: #fef3c7; border: 1px solid #fcd34d; color: #92400e;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5; margin-bottom: 14px;
+    }
+    .os-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: #f3f4f6; padding: 4px; border-radius: 12px; margin-bottom: 14px;
+    }
+    .os-tab-btn {
+      border: none; background: transparent; padding: 9px 10px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 700; color: #4b5563; cursor: pointer;
+    }
+    .os-tab-btn.active {
+      background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .install-step {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: #f8f9fc; border: 1px solid #eef0f4; border-radius: 12px;
+      padding: 12px; margin-bottom: 8px; font-size: 13.5px; line-height: 1.5;
+    }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .install-subhead {
+      font-size: 12.5px; font-weight: 800; color: #374151; margin: 12px 0 6px;
     }
 
     /* 기도제목 업로드 폼 */
@@ -423,10 +464,17 @@
       <span>↗</span>
     </a>
 
-    <a class="link-tab tab-expense" href="https://docs.google.com/spreadsheets/d/1h3JCbRwxyCTq9-tE8XP_4_ILoPJqnvMYrQE45bXvTmE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
-      <span class="link-tab-left"><span>💸</span><span>이렇게 지출했어요</span></span>
-      <span>↗</span>
-    </a>
+    <!-- 하단 절반 분할: 이렇게 지출했어요 / 어플 설치하기 -->
+    <div class="bottom-split-grid">
+      <a class="link-tab tab-expense" href="https://docs.google.com/spreadsheets/d/1h3JCbRwxyCTq9-tE8XP_4_ILoPJqnvMYrQE45bXvTmE/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <span class="link-tab-left"><span>💸</span><span>이렇게 지출했어요</span></span>
+        <span>↗</span>
+      </a>
+      <button class="link-tab tab-install" onclick="openInstallModal('android')">
+        <span class="link-tab-left"><span>📲</span><span>어플 설치하기</span></span>
+        <span>›</span>
+      </button>
+    </div>
   </main>
 
   <footer>
@@ -434,7 +482,7 @@
       <a class="social-btn" href="http://wonchon.net" target="_blank" rel="noopener noreferrer" title="홈페이지">🌐</a>
       <a class="social-btn" href="https://www.youtube.com/@WONCHONChurch" target="_blank" rel="noopener noreferrer" title="유튜브">▶️</a>
       <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" title="인스타그램">📷</a>
-      <button class="social-btn" onclick="openModal('알림 설정', '<p style=\'font-size:13.5px;color:#4b5563;line-height:1.6;\'>브라우저 메뉴에서 <strong>홈 화면에 추가</strong>를 눌러 앱처럼 편하게 사용해 보세요.</p>')" title="알림">🔔</button>
+      <button class="social-btn" onclick="openInstallModal('android')" title="어플 설치">📲</button>
     </div>
     <div class="footer-copy">원천교회 청년부 ♥</div>
   </footer>
@@ -537,6 +585,38 @@
       else if (month === 2) html += `<button class="btn-next-month" onclick="openPlanModal(1)">‹ 이전 달(1월) 일정 · 섬김이 보기</button>`;
       openModal(`2027년 ${month}월 청년부 일정 · 섬김이`, html);
     }
+
+    function openInstallModal(os = 'android') {
+      const isAndroid = os === 'android';
+      const androidContent = `
+        <div class="install-subhead">크롬(Chrome) 브라우저</div>
+        <div class="install-step"><span class="step-num">1</span><div><strong>크롬(Chrome)</strong>으로 이 페이지를 엽니다.</div></div>
+        <div class="install-step"><span class="step-num">2</span><div>오른쪽 위 <strong>⋮(더보기)</strong> 버튼을 누릅니다.</div></div>
+        <div class="install-step"><span class="step-num">3</span><div><strong>설치 및 바로가기 만들기</strong> → <strong>설치</strong>(또는 홈 화면에 추가)를 누릅니다.</div></div>
+        <div class="install-subhead">삼성 인터넷 브라우저</div>
+        <div class="install-step"><span class="step-num">1</span><div>오른쪽 아래 <strong>☰(메뉴)</strong> 버튼을 누릅니다.</div></div>
+        <div class="install-step"><span class="step-num">2</span><div><strong>현재 페이지 추가</strong> → <strong>홈 화면</strong> → <strong>추가</strong>를 누르면 완료!</div></div>
+      `;
+      const iosContent = `
+        <div class="install-subhead">Safari(사파리) 브라우저</div>
+        <div class="install-step"><span class="step-num">1</span><div>반드시 <strong>Safari</strong>로 이 페이지를 엽니다.</div></div>
+        <div class="install-step"><span class="step-num">2</span><div>화면 하단의 <strong>공유 버튼(네모 위 화살표)</strong>을 누릅니다.</div></div>
+        <div class="install-step"><span class="step-num">3</span><div>아래로 내려 <strong>홈 화면에 추가</strong>를 선택합니다.</div></div>
+        <div class="install-step"><span class="step-num">4</span><div><strong>웹 앱으로 열기</strong>가 켜져 있는지 확인하고 오른쪽 위 <strong>추가</strong>를 누르면 완료!</div></div>
+      `;
+      const html = `
+        <div class="install-warn">
+          <strong>⚠️ 꼭 확인해 주세요!</strong><br/>
+          카카오톡 안에서 열린 화면에서는 설치가 안 됩니다. 오른쪽 아래 <strong>⋮ → 다른 브라우저로 열기</strong> 후 진행해 주세요.
+        </div>
+        <div class="os-tabs">
+          <button class="os-tab-btn ${isAndroid ? 'active' : ''}" onclick="openInstallModal('android')">🤖 안드로이드 (갤럭시)</button>
+          <button class="os-tab-btn ${!isAndroid ? 'active' : ''}" onclick="openInstallModal('ios')">🍎 아이폰 (iOS)</button>
+        </div>
+        <div>${isAndroid ? androidContent : iosContent}</div>
+      `;
+      openModal("어플 설치하기", html);
+    }
   </script>
 
   <!-- Firebase 실시간 익명 기도제목 (함께 기도해요) -->
@@ -556,7 +636,6 @@
       appId: "1:751472178619:web:80c6f5dee12ef83ae9c09e"
     };
 
-    // 관리자 마스터 비밀번호 (원하는 숫자로 변경 가능)
     const MASTER_PW = "0580";
 
     const escapeHtml = (str) => String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
