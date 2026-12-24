@@ -42,104 +42,41 @@
       z-index: 1000;
       cursor: pointer;
     }
-    .intro-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      opacity: 0.92;
-      font-weight: 500;
-    }
-    .intro-center {
-      text-align: center;
-      padding: 0 12px;
-    }
+    .intro-top { display: flex; justify-content: space-between; font-size: 13px; opacity: 0.92; font-weight: 500; }
+    .intro-center { text-align: center; padding: 0 12px; }
     .intro-verse {
       font-family: Georgia, "Batang", "Nanum Myeongjo", serif;
-      font-size: 21px;
-      line-height: 1.65;
-      font-weight: 600;
-      margin-bottom: 14px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-      word-break: keep-all;
+      font-size: 21px; line-height: 1.65; font-weight: 600;
+      margin-bottom: 14px; text-shadow: 0 2px 10px rgba(0,0,0,0.4); word-break: keep-all;
     }
-    .intro-ref {
-      font-size: 14px;
-      opacity: 0.9;
-      margin-bottom: 24px;
-    }
+    .intro-ref { font-size: 14px; opacity: 0.9; margin-bottom: 24px; }
     .intro-msg-box {
-      background: rgba(20, 25, 22, 0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 16px;
-      padding: 16px 18px;
-      font-size: 14px;
-      line-height: 1.55;
-      word-break: keep-all;
-      margin-bottom: 14px;
+      background: rgba(20, 25, 22, 0.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 16px 18px;
+      font-size: 14px; line-height: 1.55; word-break: keep-all; margin-bottom: 14px;
     }
     .btn-full-passage {
-      background: rgba(255,255,255,0.18);
-      border: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      font-weight: 500;
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+      color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13px; cursor: pointer; font-weight: 500;
     }
-    .intro-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .intro-tap-hint {
-      font-size: 12px;
-      opacity: 0.72;
-    }
+    .intro-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .intro-tap-hint { font-size: 12px; opacity: 0.72; }
     .btn-hide-today {
-      background: rgba(0,0,0,0.45);
-      border: 1px solid rgba(255,255,255,0.28);
-      color: #f3f4f6;
-      padding: 8px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
+      background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.28);
+      color: #f3f4f6; padding: 8px 20px; border-radius: 999px; font-size: 13px; cursor: pointer;
     }
 
     /* 메인 앱 화면 */
     header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 18px 12px;
-      background: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 18px 12px; background: #fff; position: sticky; top: 0; z-index: 20;
       border-bottom: 1px solid #f0eef6;
     }
-    .header-title {
-      font-size: 15px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--primary-light);
-    }
+    .header-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary-light); }
     .btn-today-verse {
-      background: #fef9c3;
-      color: #854d0e;
-      border: 1px solid #fde047;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #fef9c3; color: #854d0e; border: 1px solid #fde047;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     main { padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
@@ -147,234 +84,86 @@
     /* 표어 배너 */
     .hero-card {
       background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 60%, #6d28d9 100%);
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px 18px;
+      color: #fff; border-radius: 20px; padding: 20px 18px;
       box-shadow: 0 10px 20px rgba(109, 40, 217, 0.22);
     }
-    .hero-badges {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.2);
-    }
-    .hero-title {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      margin-bottom: 8px;
-      word-break: keep-all;
-    }
-    .hero-verse {
-      font-size: 12.5px;
-      line-height: 1.5;
-      opacity: 0.92;
-      word-break: keep-all;
-    }
+    .hero-badges { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.2); }
+    .hero-title { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 8px; word-break: keep-all; }
+    .hero-verse { font-size: 12.5px; line-height: 1.5; opacity: 0.92; word-break: keep-all; }
 
     /* 공지 바 */
     .notice-bar {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      gap: 8px;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; gap: 8px;
     }
-    .notice-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #78350f;
-    }
+    .notice-left { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: #78350f; }
     .notice-tag {
-      background: #fef3c7;
-      border: 1px solid #fcd34d;
-      color: #b45309;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
+      background: #fef3c7; border: 1px solid #fcd34d; color: #b45309;
+      font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
     }
 
-    /* 공통 링크 탭 (이번 주 주보 / 2027년 연간 일정 / 이렇게 지출했어요) */
+    /* 공통 링크 탭 */
     .link-tab {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-decoration: none;
-      font-size: 14.5px;
-      font-weight: 700;
-      transition: transform 0.12s;
+      display: flex; align-items: center; justify-content: space-between;
+      border-radius: 16px; padding: 14px 16px; text-decoration: none;
+      font-size: 14.5px; font-weight: 700; transition: transform 0.12s;
     }
     .link-tab:active { transform: scale(0.98); }
-    .link-tab-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tab-jubo {
-      background: #ecfeff;
-      border: 1px solid #a5f3fc;
-      color: #0e7490;
-      box-shadow: 0 2px 8px rgba(8, 145, 178, 0.06);
-    }
-    .tab-yearly {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      color: #5b21b6;
-      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
-    }
-    .tab-expense {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #166534;
-      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.06);
-    }
+    .link-tab-left { display: flex; align-items: center; gap: 8px; }
+    .tab-jubo { background: #ecfeff; border: 1px solid #a5f3fc; color: #0e7490; box-shadow: 0 2px 8px rgba(8, 145, 178, 0.06); }
+    .tab-yearly { background: #f5f3ff; border: 1px solid #ddd6fe; color: #5b21b6; box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06); }
+    .tab-expense { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; box-shadow: 0 2px 8px rgba(22, 163, 74, 0.06); }
 
     /* 공통 카드 */
     .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      border: 1px solid #f1eff7;
+      background: var(--card); border-radius: 18px; padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid #f1eff7;
     }
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .link-more {
-      font-size: 12px;
-      color: var(--muted);
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-weight: 600;
-    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .link-more { font-size: 12px; color: var(--muted); cursor: pointer; background: none; border: none; font-weight: 600; }
 
     /* 섬김이 2칸 */
-    .servant-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .servant-box {
-      background: #f8f9fc;
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .servant-role {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .servant-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: #111827;
-    }
+    .servant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .servant-box { background: #f8f9fc; border-radius: 12px; padding: 12px; }
+    .servant-role { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .servant-name { font-size: 15px; font-weight: 700; color: #111827; }
 
     /* 함께 기도해요 (익명 기도제목) 카드 */
     .pray-card {
       background: linear-gradient(135deg, #111827, #1e293b);
-      color: #fff;
-      border-radius: 18px;
-      padding: 16px;
-      overflow: hidden;
+      color: #fff; border-radius: 18px; padding: 16px; overflow: hidden;
     }
-    .pray-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+    .pray-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .pray-sub { font-size: 11.5px; color: #fbbf24; font-weight: 700; }
     .pray-title { font-size: 15px; font-weight: 700; }
     .btn-pray {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.22);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .pray-preview-list {
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12.5px;
+      border-top: 1px solid rgba(255,255,255,0.12); padding-top: 10px;
+      display: flex; flex-direction: column; gap: 6px; font-size: 12.5px;
     }
     .pray-preview-item {
-      background: rgba(255,255,255,0.08);
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: #f3f4f6;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      word-break: break-word;
+      background: rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 10px;
+      color: #f3f4f6; display: flex; justify-content: space-between; align-items: center; gap: 8px; word-break: break-word;
     }
-    .pray-preview-time {
-      font-size: 10.5px;
-      color: #9ca3af;
-      white-space: nowrap;
-    }
+    .pray-preview-time { font-size: 10.5px; color: #9ca3af; white-space: nowrap; }
 
     /* 2x2 핵심 메뉴 */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .menu-item {
-      border-radius: 18px;
-      padding: 16px 14px;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border: 1px solid transparent;
-      transition: transform 0.12s;
+      border-radius: 18px; padding: 16px 14px; text-decoration: none; color: inherit;
+      cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+      border: 1px solid transparent; transition: transform 0.12s;
     }
     .menu-item:active { transform: scale(0.97); }
     .menu-icon {
-      width: 38px; height: 38px;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 18px;
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px;
     }
     .menu-title { font-size: 14.5px; font-weight: 800; }
     .menu-desc { font-size: 11.5px; color: #4b5563; line-height: 1.35; }
@@ -390,194 +179,103 @@
     /* 생일자 카드 */
     .bday-card {
       background: linear-gradient(135deg, #fff1f2, #fffbeb);
-      border: 1px solid #fecdd3;
-      border-radius: 18px;
-      padding: 16px;
+      border: 1px solid #fecdd3; border-radius: 18px; padding: 16px;
     }
-    .bday-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .bday-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .bday-chip {
-      background: #fff;
-      border: 1px solid #fda4af;
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #9f1239;
+      background: #fff; border: 1px solid #fda4af; border-radius: 999px;
+      padding: 5px 11px; font-size: 12.5px; font-weight: 700; color: #9f1239;
     }
     .bday-date { color: #e11d48; font-size: 11.5px; margin-left: 3px; font-weight: 600; }
 
     /* 청년부 섬김이 배너 */
     .game-banner {
       background: linear-gradient(135deg, #6366f1, #9333ea);
-      color: #fff;
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      color: #fff; border-radius: 18px; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .game-title { font-size: 14px; font-weight: 800; margin-bottom: 2px; }
     .game-desc { font-size: 11.5px; opacity: 0.9; }
     .btn-game {
-      background: #fff;
-      color: #6d28d9;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      background: #fff; color: #6d28d9; border: none; border-radius: 999px;
+      padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
 
     /* 푸터 */
-    footer {
-      padding: 20px 16px 36px;
-      text-align: center;
-    }
-    .social-row {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    footer { padding: 20px 16px 36px; text-align: center; }
+    .social-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 14px; }
     .social-btn {
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      text-decoration: none;
-      color: #374151;
-      cursor: pointer;
+      width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 1px solid #e5e7eb;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      text-decoration: none; color: #374151; cursor: pointer;
     }
-    .footer-copy {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
 
     /* 모달 */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.52);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 2000;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.52);
+      display: none; align-items: flex-end; justify-content: center; z-index: 2000;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: #fff;
-      width: 100%;
-      max-width: 480px;
-      max-height: 82vh;
-      overflow-y: auto;
-      border-radius: 22px 22px 0 0;
-      padding: 20px 18px 28px;
+      background: #fff; width: 100%; max-width: 480px; max-height: 84vh; overflow-y: auto;
+      border-radius: 22px 22px 0 0; padding: 20px 18px 28px;
     }
     .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #f3f4f6;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid #f3f4f6;
     }
     .modal-title { font-size: 16px; font-weight: 800; }
     .modal-close {
-      background: #f3f4f6;
-      border: none;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
+      background: #f3f4f6; border: none; width: 30px; height: 30px;
+      border-radius: 50%; font-size: 16px; cursor: pointer;
     }
     .drive-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px;
-      border-radius: 14px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      text-decoration: none;
-      color: #111827;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px; border-radius: 14px; background: #f9fafb; border: 1px solid #e5e7eb;
+      text-decoration: none; color: #111827; font-weight: 700; font-size: 14px; margin-bottom: 10px;
     }
-    .plan-row {
-      padding: 12px;
-      border-radius: 12px;
-      background: #f8f9fc;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
+    .plan-row { padding: 12px; border-radius: 12px; background: #f8f9fc; margin-bottom: 8px; font-size: 13px; }
     .plan-row strong { color: var(--primary); }
     .btn-next-month {
-      width: 100%;
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid #ddd6fe;
-      background: #f5f3ff;
-      color: #6d28d9;
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
+      width: 100%; margin-top: 10px; padding: 12px; border-radius: 12px;
+      border: 1px solid #ddd6fe; background: #f5f3ff; color: #6d28d9;
+      font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
 
     /* 기도제목 업로드 폼 */
-    .pray-input-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .pray-input-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
     .pray-textarea {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      font-size: 14px;
-      resize: none;
-      font-family: inherit;
-      outline: none;
+      width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 12px;
+      font-size: 14px; resize: none; font-family: inherit; outline: none;
     }
     .pray-textarea:focus { border-color: var(--primary); }
-    .pray-form-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .pray-pw-input {
+      width: 130px; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 10px;
+      font-size: 13.5px; outline: none;
     }
+    .pray-pw-input:focus { border-color: var(--primary); }
+    .pray-form-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pray-char-count { font-size: 12px; color: var(--muted); }
     .btn-pray-submit {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      padding: 10px 16px; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .pray-board-item {
-      background: #f8f9fc;
-      border: 1px solid #eef0f4;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 8px;
+      background: #f8f9fc; border: 1px solid #eef0f4; border-radius: 12px;
+      padding: 12px; margin-bottom: 8px;
     }
     .pray-board-text { font-size: 14px; color: #111827; word-break: break-word; }
-    .pray-board-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .pray-board-bottom {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 6px;
+    }
+    .pray-board-meta { font-size: 11px; color: var(--muted); }
+    .pray-actions { display: flex; gap: 6px; }
+    .btn-mini {
+      background: #fff; border: 1px solid #d1d5db; border-radius: 6px;
+      padding: 3px 8px; font-size: 11px; color: #374151; cursor: pointer;
+    }
+    .btn-mini.del { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
   </style>
 </head>
 <body>
@@ -611,7 +309,6 @@
 
   <!-- 3. 메인 콘텐츠 -->
   <main>
-    <!-- 표어 배너 (2027) -->
     <section class="hero-card">
       <div class="hero-badges">
         <span class="badge">2027 청년부 표어</span>
@@ -623,7 +320,6 @@
       </div>
     </section>
 
-    <!-- 한 줄 공지 -->
     <div class="notice-bar" onclick="openModal('공지사항', '<p style=\'font-size:15px;font-weight:700;margin-bottom:8px;\'>원천 청년부 전용 APP이 신설되었습니다!</p><p style=\'font-size:13.5px;color:#4b5563;line-height:1.6;\'>언제 어디서나 오늘의 말씀, 예배 섬김이, 찬양 콘티, 생일자 축하, 앨범을 편리하게 확인해 보세요.</p>')">
       <div class="notice-left">
         <span class="notice-tag">📢 공지</span>
@@ -632,16 +328,11 @@
       <span>›</span>
     </div>
 
-    <!-- 이번 주 주보 탭 -->
     <a class="link-tab tab-jubo" href="https://drive.google.com/drive/folders/1xQghconlnr4-4f3V2VZIdWKe6zkdYHDX?usp=sharing" target="_blank" rel="noopener noreferrer">
-      <span class="link-tab-left">
-        <span>📰</span>
-        <span>이번 주 주보</span>
-      </span>
+      <span class="link-tab-left"><span>📰</span><span>이번 주 주보</span></span>
       <span>↗</span>
     </a>
 
-    <!-- 2027년 1월 예배 섬김이 및 일정 -->
     <section class="card">
       <div class="card-head">
         <div class="card-title">📖 <span id="servant-month-label">2027년 1월</span> 예배 섬김이 및 일정</div>
@@ -659,7 +350,7 @@
       </div>
     </section>
 
-    <!-- 함께 기도해요 (익명 기도제목) -->
+    <!-- 함께 기도해요 (실시간 익명 기도제목) -->
     <section class="pray-card">
       <div class="pray-top">
         <div>
@@ -668,10 +359,11 @@
         </div>
         <button class="btn-pray" onclick="openPrayerModal()">작성하기 →</button>
       </div>
-      <div class="pray-preview-list" id="pray-preview-list"></div>
+      <div class="pray-preview-list" id="pray-preview-list">
+        <div class="pray-preview-item"><span>기도제목을 불러오는 중...</span></div>
+      </div>
     </section>
 
-    <!-- 핵심 메뉴 2x2 -->
     <section class="menu-grid">
       <div class="menu-item m-green" onclick="openPraiseModal()">
         <div class="menu-icon">🎵</div>
@@ -703,7 +395,6 @@
       </a>
     </section>
 
-    <!-- 이달의 생일자 -->
     <section class="bday-card">
       <div class="card-head" style="margin-bottom:4px;">
         <div class="card-title">🎂 <span id="bday-month-title">1월</span> 생일을 진심으로 축하합니다! 🎉</div>
@@ -712,7 +403,6 @@
       <div class="bday-list" id="bday-list"></div>
     </section>
 
-    <!-- 청년부 섬김이 배너 -->
     <section class="game-banner">
       <div>
         <div class="game-title">🤝 청년부 섬김이</div>
@@ -721,26 +411,17 @@
       <button class="btn-game" onclick="openModal('청년부 섬김이', '<p style=\'font-size:14px;line-height:1.6;\'>청년부 섬김이 안내 페이지는 추후 업데이트될 예정입니다! 기대해 주세요 🙌</p>')">보기 →</button>
     </section>
 
-    <!-- 2027년 연간 일정 확인하기 탭 (청년부 섬김이 아래) -->
     <a class="link-tab tab-yearly" href="https://docs.google.com/spreadsheets/d/1lf4HO76JrYQT9X-fLLTpE21GNphbnGERxLr6yh1a8JA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
-      <span class="link-tab-left">
-        <span>🗓️</span>
-        <span>2027년 연간 일정 확인하기</span>
-      </span>
+      <span class="link-tab-left"><span>🗓️</span><span>2027년 연간 일정 확인하기</span></span>
       <span>↗</span>
     </a>
 
-    <!-- 이렇게 지출했어요 탭 (맨 하단) -->
     <a class="link-tab tab-expense" href="https://drive.google.com/drive/folders/1BAiGHf4lbeBCXMezDPIkSmiL1tBey7hQ?usp=sharing" target="_blank" rel="noopener noreferrer">
-      <span class="link-tab-left">
-        <span>💸</span>
-        <span>이렇게 지출했어요</span>
-      </span>
+      <span class="link-tab-left"><span>💸</span><span>이렇게 지출했어요</span></span>
       <span>↗</span>
     </a>
   </main>
 
-  <!-- 4. 하단 푸터 -->
   <footer>
     <div class="social-row">
       <a class="social-btn" href="http://wonchon.net" target="_blank" rel="noopener noreferrer" title="홈페이지">🌐</a>
@@ -763,7 +444,6 @@
   </div>
 
   <script>
-    // 1. 생일자 명단 (노대성 님 1월 반영)
     const BIRTHDAYS = [
       { name: "강다원", month: 5, day: 10 }, { name: "강호현", month: 1, day: 8 },
       { name: "김동현", month: 4, day: 11 }, { name: "김승호", month: 1, day: 28 },
@@ -778,7 +458,6 @@
       { name: "노대성", month: 1, day: 23 }, { name: "김광연", month: 1, day: 22 }
     ];
 
-    // 2. 2027년 연간계획 (1월, 2월 시트 기반)
     const PLANS_2027 = {
       1: [
         { date: "1/3", season: "성탄절 둘째주일", activity: "맨투맨 심방 (상반기)", prayer: "부장님" },
@@ -795,15 +474,7 @@
       ]
     };
 
-    // 3. 오늘의 말씀 데이터
     const PASSAGES = {
-      "2026-12-21": {
-        ref: "이사야 57:14-21 (새번역)",
-        shortText: "나는 높고 거룩한 곳에 살지만, 마음이 통회하고 겸손한 사람과도 함께 살면서, 겸손한 사람의 영을 소생시키고, 통회하는 사람의 마음을 소생시킨다.",
-        shortRef: "— 이사야 57:15",
-        msg: "오늘 하루도 주님 안에서 겸손하고 평안한 발걸음이 되길 기도합니다.",
-        full: `14. 주님께서 말씀하신다. "길을 닦고, 길을 닦아서, 그 길을 곧게 하여라. 나의 백성이 갈 길에서 거치는 것을 다 치워라."\n15. 지극히 높으시며, 영원히 살아 계시며, 그 이름이 거룩하신 분께서 이렇게 말씀하신다. "나는 높고 거룩한 곳에 살지만, 마음이 통회하고 겸손한 사람과도 함께 살면서, 겸손한 사람의 영을 소생시키고, 통회하는 사람의 마음을 소생시킨다.\n16. 내가 영원히 다투지 않으며, 내가 끝없이 노여워하지 않겠다. 그렇게 하면, 내가 만든 숨결과 생명이 내 앞에서 쇠약해질 것이다.\n17. 그들이 탐욕으로 죄를 지었기 때문에, 내가 노하여 그들을 치고, 내가 분노하여 내 얼굴을 그들에게서 숨겼다. 그런데도 그들은 여전히 반역하여, 제 마음대로 돌아다녔다.\n18. 그들이 하는 짓을 내가 다 보았다. 그러나 나는 그들을 고쳐 주고 인도하여 주며, 그들과 그들 가운데서 슬퍼하는 사람들에게 다시 위로를 주며,\n19. '평화가 있어라. 먼 곳에 있는 사람에게도, 가까운 곳에 있는 사람에게도 평화가 있어라' 하고 내가 외치겠다. 내가 그들을 고쳐 주겠다." 주님께서 말씀하신다.\n20. 그러나 악인은 출렁이는 바다와 같아서 가만히 있지 못하며, 그 물결은 늘 진흙과 더러운 것을 솟구쳐 낸다.\n21. "악인에게는 평화가 없다." 나의 하나님께서 말씀하신다.`
-      },
       "default": {
         ref: "이사야 43:19 (새번역)",
         shortText: "보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다.",
@@ -814,30 +485,20 @@
     };
 
     const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth() + 1;
-    const d = now.getDate();
+    const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
     const dateKey = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
     const todayData = PASSAGES[dateKey] || PASSAGES["default"];
 
-    // 인트로 세팅
     document.getElementById("intro-date").innerText = `${y}. ${String(m).padStart(2,'0')}. ${String(d).padStart(2,'0')}`;
     document.getElementById("intro-verse-text").innerText = todayData.shortText;
     document.getElementById("intro-verse-ref").innerText = todayData.shortRef;
     document.getElementById("intro-msg").innerText = todayData.msg;
-
-    if (localStorage.getItem("hideIntroDate") === dateKey) {
-      document.getElementById("intro-screen").style.display = "none";
-    }
+    if (localStorage.getItem("hideIntroDate") === dateKey) document.getElementById("intro-screen").style.display = "none";
 
     function closeIntro() { document.getElementById("intro-screen").style.display = "none"; }
     function openIntro() { document.getElementById("intro-screen").style.display = "flex"; }
-    function hideIntroToday() {
-      localStorage.setItem("hideIntroDate", dateKey);
-      closeIntro();
-    }
+    function hideIntroToday() { localStorage.setItem("hideIntroDate", dateKey); closeIntro(); }
 
-    // 1월 생일자 렌더링
     const displayMonth = 1;
     const janBdays = BIRTHDAYS.filter(b => b.month === displayMonth).sort((a, b) => a.day - b.day);
     document.getElementById("bday-month-title").innerText = `${displayMonth}월`;
@@ -846,113 +507,190 @@
       .map(b => `<span class="bday-chip">🎂 ${b.name} <span class="bday-date">(${b.month}.${b.day})</span></span>`)
       .join("");
 
-    // 익명 기도제목 (함께 기도해요) 로직
-    const DEFAULT_PRAYERS = [
-      { text: "다가오는 겨울수련회와 청년부 공동체를 위해 함께 기도해 주세요 🙏", time: "기본 안내" }
-    ];
-
-    function getPrayers() {
-      try {
-        const saved = JSON.parse(localStorage.getItem("woncheon_prayers") || "null");
-        return Array.isArray(saved) && saved.length > 0 ? saved : DEFAULT_PRAYERS;
-      } catch (e) {
-        return DEFAULT_PRAYERS;
-      }
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
-    }
-
-    function renderPrayerPreview() {
-      const list = getPrayers().slice(0, 2);
-      document.getElementById("pray-preview-list").innerHTML = list.map(p => `
-        <div class="pray-preview-item">
-          <span>${escapeHtml(p.text)}</span>
-          <span class="pray-preview-time">${escapeHtml(p.time)}</span>
-        </div>
-      `).join("");
-    }
-    renderPrayerPreview();
-
-    function openPrayerModal() {
-      const listHtml = getPrayers().map(p => `
-        <div class="pray-board-item">
-          <div class="pray-board-text">${escapeHtml(p.text)}</div>
-          <div class="pray-board-meta">익명 · ${escapeHtml(p.time)}</div>
-        </div>
-      `).join("");
-
-      openModal("함께 기도해요", `
-        <div class="pray-input-wrap">
-          <textarea id="pray-input" class="pray-textarea" rows="3" maxlength="50" placeholder="내 기도제목 남기기 (익명)" oninput="document.getElementById('pray-count').innerText = this.value.length + '/50'"></textarea>
-          <div class="pray-form-row">
-            <span class="pray-char-count" id="pray-count">0/50</span>
-            <button class="btn-pray-submit" onclick="submitPrayer()">익명으로 올리기</button>
-          </div>
-        </div>
-        <div id="pray-board-list">${listHtml}</div>
-      `);
-    }
-
-    function submitPrayer() {
-      const input = document.getElementById("pray-input");
-      const text = (input.value || "").trim();
-      if (!text) {
-        alert("기도제목을 입력해 주세요.");
-        return;
-      }
-      const dNow = new Date();
-      const timeStr = `${dNow.getMonth() + 1}.${dNow.getDate()} ${String(dNow.getHours()).padStart(2,'0')}:${String(dNow.getMinutes()).padStart(2,'0')}`;
-      const saved = getPrayers().filter(p => p.time !== "기본 안내");
-      saved.unshift({ text: text.slice(0, 50), time: timeStr });
-      localStorage.setItem("woncheon_prayers", JSON.stringify(saved));
-      renderPrayerPreview();
-      openPrayerModal();
-    }
-
-    // 모달 제어
     function openModal(title, html) {
       document.getElementById("modal-title").innerText = title;
       document.getElementById("modal-body").innerHTML = html;
       document.getElementById("modal-backdrop").classList.add("open");
     }
     function closeModal() { document.getElementById("modal-backdrop").classList.remove("open"); }
-
     function openFullPassageModal() {
       openModal(todayData.ref, `<p style="font-size:14px;line-height:1.8;white-space:pre-line;color:#1f2937;">${todayData.full}</p>`);
     }
     function openPraiseModal() {
       openModal("찬양 바로가기 (구글 드라이브)", `
-        <a class="drive-link" href="https://drive.google.com/drive/folders/1E-ZwyF5zxN17vWq5f-CTvwO8dPThK_nX?usp=sharing" target="_blank" rel="noopener noreferrer">
-          <span>1) 청년부 월별 예배찬양</span><span>↗</span>
-        </a>
-        <a class="drive-link" href="https://drive.google.com/drive/folders/1G6s-7llt2UBSpC1rFdV8ym96qUQmclr1?usp=sharing" target="_blank" rel="noopener noreferrer">
-          <span>2) 청년부 월별 특송</span><span>↗</span>
-        </a>
-        <a class="drive-link" href="https://drive.google.com/drive/folders/1lgekxu5DVqF2P588cB2ecTha43ysg_7M?usp=sharing" target="_blank" rel="noopener noreferrer">
-          <span>3) 2부 예배 여는찬양</span><span>↗</span>
-        </a>
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1E-ZwyF5zxN17vWq5f-CTvwO8dPThK_nX?usp=sharing" target="_blank" rel="noopener noreferrer"><span>1) 청년부 월별 예배찬양</span><span>↗</span></a>
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1G6s-7llt2UBSpC1rFdV8ym96qUQmclr1?usp=sharing" target="_blank" rel="noopener noreferrer"><span>2) 청년부 월별 특송</span><span>↗</span></a>
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1lgekxu5DVqF2P588cB2ecTha43ysg_7M?usp=sharing" target="_blank" rel="noopener noreferrer"><span>3) 2부 예배 여는찬양</span><span>↗</span></a>
       `);
     }
     function openPlanModal(month) {
       const list = PLANS_2027[month] || [];
-      let html = list.map(p => `
-        <div class="plan-row">
-          <div><strong>${p.date}</strong> · ${p.season}</div>
-          <div style="margin-top:4px;">활동: ${p.activity}</div>
-          <div style="margin-top:2px;color:#4b5563;">기도: <strong>${p.prayer}</strong></div>
-        </div>
-      `).join("");
-
-      if (month === 1) {
-        html += `<button class="btn-next-month" onclick="openPlanModal(2)">다음 달(2월) 일정 · 섬김이 보기 ›</button>`;
-      } else if (month === 2) {
-        html += `<button class="btn-next-month" onclick="openPlanModal(1)">‹ 이전 달(1월) 일정 · 섬김이 보기</button>`;
-      }
-
+      let html = list.map(p => `<div class="plan-row"><div><strong>${p.date}</strong> · ${p.season}</div><div style="margin-top:4px;">활동: ${p.activity}</div><div style="margin-top:2px;color:#4b5563;">기도: <strong>${p.prayer}</strong></div></div>`).join("");
+      if (month === 1) html += `<button class="btn-next-month" onclick="openPlanModal(2)">다음 달(2월) 일정 · 섬김이 보기 ›</button>`;
+      else if (month === 2) html += `<button class="btn-next-month" onclick="openPlanModal(1)">‹ 이전 달(1월) 일정 · 섬김이 보기</button>`;
       openModal(`2027년 ${month}월 청년부 일정 · 섬김이`, html);
     }
+  </script>
+
+  <!-- Firebase 실시간 익명 기도제목 (함께 기도해요) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBySrBWRyKxB0w5hQh2nqdPhpE6jCNohdg",
+      authDomain: "woncheonyouth.firebaseapp.com",
+      projectId: "woncheonyouth",
+      storageBucket: "woncheonyouth.firebasestorage.app",
+      messagingSenderId: "751472178619",
+      appId: "1:751472178619:web:80c6f5dee12ef83ae9c09e"
+    };
+
+    // 관리자 마스터 비밀번호 (원하는 숫자로 변경 가능)
+    const MASTER_PW = "0580";
+
+    const escapeHtml = (str) => String(str || "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+
+    async function hashPw(pw) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("wc_" + pw));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let prayersCache = [];
+
+    const q = query(collection(db, "prayers"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snap) => {
+      prayersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderPrayerPreview();
+      if (document.getElementById("modal-backdrop").classList.contains("open") &&
+          document.getElementById("modal-title").innerText === "함께 기도해요") {
+        renderPrayerBoardList();
+      }
+    }, (err) => {
+      console.error(err);
+      document.getElementById("pray-preview-list").innerHTML = `<div class="pray-preview-item"><span>기도제목을 불러오지 못했습니다. (Firestore 규칙 확인 필요)</span></div>`;
+    });
+
+    function formatTime(ts) {
+      if (!ts) return "방금 전";
+      const d = ts.toDate ? ts.toDate() : new Date(ts);
+      return `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+
+    function renderPrayerPreview() {
+      const el = document.getElementById("pray-preview-list");
+      if (prayersCache.length === 0) {
+        el.innerHTML = `<div class="pray-preview-item"><span>아직 올라온 기도제목이 없어요. 첫 기도제목을 남겨보세요 🙏</span></div>`;
+        return;
+      }
+      el.innerHTML = prayersCache.slice(0, 2).map(p => `
+        <div class="pray-preview-item">
+          <span>${escapeHtml(p.text)}</span>
+          <span class="pray-preview-time">${formatTime(p.createdAt)}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderPrayerBoardList() {
+      const container = document.getElementById("pray-board-list");
+      if (!container) return;
+      if (prayersCache.length === 0) {
+        container.innerHTML = `<p style="font-size:13px;color:#6b7280;text-align:center;padding:16px 0;">첫 번째 익명 기도제목을 남겨주세요 🙏</p>`;
+        return;
+      }
+      container.innerHTML = prayersCache.map(p => `
+        <div class="pray-board-item">
+          <div class="pray-board-text">${escapeHtml(p.text)}</div>
+          <div class="pray-board-bottom">
+            <span class="pray-board-meta">익명 · ${formatTime(p.createdAt)}</span>
+            <div class="pray-actions">
+              <button class="btn-mini" onclick="editPrayer('${p.id}')">수정</button>
+              <button class="btn-mini del" onclick="deletePrayer('${p.id}')">삭제</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.openPrayerModal = () => {
+      openModal("함께 기도해요", `
+        <div class="pray-input-wrap">
+          <textarea id="pray-input" class="pray-textarea" rows="3" maxlength="50" placeholder="내 기도제목 남기기 (익명)" oninput="document.getElementById('pray-count').innerText = this.value.length + '/50'"></textarea>
+          <div class="pray-form-row">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="pray-pw" class="pray-pw-input" type="password" inputmode="numeric" maxlength="4" placeholder="비밀번호 4자리" />
+              <span class="pray-char-count" id="pray-count">0/50</span>
+            </div>
+            <button class="btn-pray-submit" onclick="submitPrayer()">익명으로 올리기</button>
+          </div>
+        </div>
+        <div id="pray-board-list"></div>
+      `);
+      renderPrayerBoardList();
+    };
+
+    window.submitPrayer = async () => {
+      const text = (document.getElementById("pray-input").value || "").trim();
+      const pw = (document.getElementById("pray-pw").value || "").trim();
+      if (!text) return alert("기도제목을 입력해 주세요.");
+      if (!/^\d{4}$/.test(pw)) return alert("수정/삭제용 숫자 4자리 비밀번호를 입력해 주세요.");
+
+      try {
+        const pwHash = await hashPw(pw);
+        await addDoc(collection(db, "prayers"), {
+          text: text.slice(0, 50),
+          pwHash,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("pray-input").value = "";
+        document.getElementById("pray-pw").value = "";
+        document.getElementById("pray-count").innerText = "0/50";
+      } catch (e) {
+        alert("업로드 중 오류가 발생했습니다.");
+      }
+    };
+
+    async function checkAuth(item, actionLabel) {
+      const inputPw = prompt(`${actionLabel}하려면 비밀번호 4자리를 입력하세요.`);
+      if (inputPw === null) return false;
+      if (inputPw === MASTER_PW) return true;
+      const inputHash = await hashPw(inputPw.trim());
+      if (inputHash === item.pwHash) return true;
+      alert("비밀번호가 일치하지 않습니다.");
+      return false;
+    }
+
+    window.editPrayer = async (id) => {
+      const item = prayersCache.find(p => p.id === id);
+      if (!item) return;
+      if (!(await checkAuth(item, "수정"))) return;
+      const nextText = prompt("수정할 기도제목을 입력하세요 (50자 이내):", item.text);
+      if (nextText === null) return;
+      const trimmed = nextText.trim().slice(0, 50);
+      if (!trimmed) return alert("내용을 입력해 주세요.");
+      try {
+        await updateDoc(doc(db, "prayers", id), { text: trimmed });
+      } catch (e) {
+        alert("수정 중 오류가 발생했습니다.");
+      }
+    };
+
+    window.deletePrayer = async (id) => {
+      const item = prayersCache.find(p => p.id === id);
+      if (!item) return;
+      if (!(await checkAuth(item, "삭제"))) return;
+      if (!confirm("이 기도제목을 삭제할까요?")) return;
+      try {
+        await deleteDoc(doc(db, "prayers", id));
+      } catch (e) {
+        alert("삭제 중 오류가 발생했습니다.");
+      }
+    };
   </script>
 </body>
 </html>
