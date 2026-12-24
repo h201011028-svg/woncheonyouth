@@ -210,6 +210,43 @@
       white-space: nowrap;
     }
 
+    /* 공통 링크 탭 (이번 주 주보 / 2027년 연간 일정 / 이렇게 지출했어요) */
+    .link-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: transform 0.12s;
+    }
+    .link-tab:active { transform: scale(0.98); }
+    .link-tab-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-jubo {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      color: #0e7490;
+      box-shadow: 0 2px 8px rgba(8, 145, 178, 0.06);
+    }
+    .tab-yearly {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      color: #5b21b6;
+      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
+    }
+    .tab-expense {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, 0.06);
+    }
+
     /* 공통 카드 */
     .card {
       background: var(--card);
@@ -262,50 +299,23 @@
       color: #111827;
     }
 
-    /* 2027년 연간 일정 확인하기 탭 */
-    .yearly-plan-tab {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-decoration: none;
-      color: #5b21b6;
-      font-size: 14.5px;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.06);
-      transition: transform 0.12s;
-    }
-    .yearly-plan-tab:active { transform: scale(0.98); }
-    .yearly-plan-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .yearly-plan-arrow {
-      font-size: 15px;
-      color: #7c3aed;
-    }
-
-    /* 주중 말씀 챌린지 */
-    .quiz-card {
+    /* 함께 기도해요 (익명 기도제목) 카드 */
+    .pray-card {
       background: linear-gradient(135deg, #111827, #1e293b);
       color: #fff;
       border-radius: 18px;
       padding: 16px;
       overflow: hidden;
     }
-    .quiz-top {
+    .pray-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
     }
-    .quiz-sub { font-size: 11.5px; color: #fbbf24; font-weight: 700; }
-    .quiz-title { font-size: 15px; font-weight: 700; }
-    .btn-quiz {
+    .pray-sub { font-size: 11.5px; color: #fbbf24; font-weight: 700; }
+    .pray-title { font-size: 15px; font-weight: 700; }
+    .btn-pray {
       background: rgba(255,255,255,0.14);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.22);
@@ -316,30 +326,29 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .marquee-wrap {
-      overflow: hidden;
-      white-space: nowrap;
-      border-top: 1px solid rgba(255,255,255,0.1);
+    .pray-preview-list {
+      border-top: 1px solid rgba(255,255,255,0.12);
       padding-top: 10px;
-      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
     }
-    .marquee-inner {
-      display: inline-block;
-      animation: marquee 16s linear infinite;
+    .pray-preview-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 8px 10px;
+      color: #f3f4f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      word-break: break-word;
     }
-    .chip-done {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-      border: 1px solid rgba(110, 231, 183, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-right: 8px;
-      font-weight: 600;
-    }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
+    .pray-preview-time {
+      font-size: 10.5px;
+      color: #9ca3af;
+      white-space: nowrap;
     }
 
     /* 2x2 핵심 메뉴 */
@@ -402,7 +411,7 @@
     }
     .bday-date { color: #e11d48; font-size: 11.5px; margin-left: 3px; font-weight: 600; }
 
-    /* 청년부 섬김이 배너 (기존 미니게임 자리) */
+    /* 청년부 섬김이 배너 */
     .game-banner {
       background: linear-gradient(135deg, #6366f1, #9333ea);
       color: #fff;
@@ -525,6 +534,50 @@
       font-size: 13.5px;
       cursor: pointer;
     }
+
+    /* 기도제목 업로드 폼 */
+    .pray-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .pray-textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 14px;
+      resize: none;
+      font-family: inherit;
+      outline: none;
+    }
+    .pray-textarea:focus { border-color: var(--primary); }
+    .pray-form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pray-char-count { font-size: 12px; color: var(--muted); }
+    .btn-pray-submit {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pray-board-item {
+      background: #f8f9fc;
+      border: 1px solid #eef0f4;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .pray-board-text { font-size: 14px; color: #111827; word-break: break-word; }
+    .pray-board-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -532,7 +585,7 @@
   <!-- 1. 오늘의 말씀 인트로 화면 -->
   <div id="intro-screen" onclick="closeIntro()">
     <div class="intro-top">
-      <span id="intro-date">2026. 12. 21</span>
+      <span id="intro-date">2026. 12. 24</span>
       <span>원천교회 청년부</span>
     </div>
     <div class="intro-center">
@@ -558,10 +611,10 @@
 
   <!-- 3. 메인 콘텐츠 -->
   <main>
-    <!-- 표어 배너 -->
+    <!-- 표어 배너 (2027) -->
     <section class="hero-card">
       <div class="hero-badges">
-        <span class="badge">2026 청년부 표어</span>
+        <span class="badge">2027 청년부 표어</span>
         <span class="badge" id="season-badge">성탄절 둘째주일</span>
       </div>
       <div class="hero-title">새로운 도전, 믿음으로 한 걸음 더</div>
@@ -579,10 +632,19 @@
       <span>›</span>
     </div>
 
-    <!-- 이번 주일 예배 섬김이 -->
+    <!-- 이번 주 주보 탭 -->
+    <a class="link-tab tab-jubo" href="https://drive.google.com/drive/folders/1xQghconlnr4-4f3V2VZIdWKe6zkdYHDX?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <span class="link-tab-left">
+        <span>📰</span>
+        <span>이번 주 주보</span>
+      </span>
+      <span>↗</span>
+    </a>
+
+    <!-- 2027년 1월 예배 섬김이 및 일정 -->
     <section class="card">
       <div class="card-head">
-        <div class="card-title">📖 <span id="servant-month-label">2027년 1월</span> 예배 섬김이</div>
+        <div class="card-title">📖 <span id="servant-month-label">2027년 1월</span> 예배 섬김이 및 일정</div>
         <button class="link-more" onclick="openPlanModal(1)">전체보기 ›</button>
       </div>
       <div class="servant-grid">
@@ -597,34 +659,16 @@
       </div>
     </section>
 
-    <!-- 2027년 연간 일정 확인하기 탭 -->
-    <a class="yearly-plan-tab" href="https://docs.google.com/spreadsheets/d/1lf4HO76JrYQT9X-fLLTpE21GNphbnGERxLr6yh1a8JA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
-      <span class="yearly-plan-left">
-        <span>🗓️</span>
-        <span>2027년 연간 일정 확인하기</span>
-      </span>
-      <span class="yearly-plan-arrow">↗</span>
-    </a>
-
-    <!-- 주중 말씀 복습 챌린지 -->
-    <section class="quiz-card">
-      <div class="quiz-top">
+    <!-- 함께 기도해요 (익명 기도제목) -->
+    <section class="pray-card">
+      <div class="pray-top">
         <div>
-          <div class="quiz-sub">🏅 주중 말씀 복습 챌린지</div>
-          <div class="quiz-title">이번 주 말씀 퀴즈</div>
+          <div class="pray-sub">🙏 익명 기도 나눔</div>
+          <div class="pray-title">함께 기도해요</div>
         </div>
-        <button class="btn-quiz" onclick="openQuizModal()">도전하기 →</button>
+        <button class="btn-pray" onclick="openPrayerModal()">작성하기 →</button>
       </div>
-      <div class="marquee-wrap">
-        <div class="marquee-inner">
-          <span class="chip-done">✨ 함께 도전해요</span>
-          <span class="chip-done">✨ 매일성경 묵상</span>
-          <span class="chip-done">✨ 원천 청년부</span>
-          <span class="chip-done">✨ 함께 도전해요</span>
-          <span class="chip-done">✨ 매일성경 묵상</span>
-          <span class="chip-done">✨ 원천 청년부</span>
-        </div>
-      </div>
+      <div class="pray-preview-list" id="pray-preview-list"></div>
     </section>
 
     <!-- 핵심 메뉴 2x2 -->
@@ -636,18 +680,18 @@
           <div class="menu-desc">예배찬양 · 특송 · 여는찬양</div>
         </div>
       </div>
-      <div class="menu-item m-blue" onclick="openPlanModal(1)">
-        <div class="menu-icon">📅</div>
+      <a class="menu-item m-blue" href="https://drive.google.com/drive/folders/1Y58OaVKEqzOJTOhfaEiKsk_q0E5vPi9J?usp=sharing" target="_blank" rel="noopener noreferrer">
+        <div class="menu-icon">🤝</div>
         <div>
-          <div class="menu-title">이번 달 청년부</div>
-          <div class="menu-desc">주차별 예배 및 행사 안내</div>
+          <div class="menu-title">함께 준비해요</div>
+          <div class="menu-desc">모임 및 행사 준비 자료</div>
         </div>
-      </div>
+      </a>
       <div class="menu-item m-amber" onclick="openFullPassageModal()">
         <div class="menu-icon">📖</div>
         <div>
-          <div class="menu-title">성경봉독 / 기도</div>
-          <div class="menu-desc">오늘의 매일성경 본문</div>
+          <div class="menu-title">매일성경 말씀본문</div>
+          <div class="menu-desc">설교본문이 아닌, 매일성경 본문</div>
         </div>
       </div>
       <a class="menu-item m-pink" href="http://wonchon.net/main/sub/s5_3_3.htm" target="_blank" rel="noopener noreferrer">
@@ -676,6 +720,24 @@
       </div>
       <button class="btn-game" onclick="openModal('청년부 섬김이', '<p style=\'font-size:14px;line-height:1.6;\'>청년부 섬김이 안내 페이지는 추후 업데이트될 예정입니다! 기대해 주세요 🙌</p>')">보기 →</button>
     </section>
+
+    <!-- 2027년 연간 일정 확인하기 탭 (청년부 섬김이 아래) -->
+    <a class="link-tab tab-yearly" href="https://docs.google.com/spreadsheets/d/1lf4HO76JrYQT9X-fLLTpE21GNphbnGERxLr6yh1a8JA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <span class="link-tab-left">
+        <span>🗓️</span>
+        <span>2027년 연간 일정 확인하기</span>
+      </span>
+      <span>↗</span>
+    </a>
+
+    <!-- 이렇게 지출했어요 탭 (맨 하단) -->
+    <a class="link-tab tab-expense" href="https://drive.google.com/drive/folders/1BAiGHf4lbeBCXMezDPIkSmiL1tBey7hQ?usp=sharing" target="_blank" rel="noopener noreferrer">
+      <span class="link-tab-left">
+        <span>💸</span>
+        <span>이렇게 지출했어요</span>
+      </span>
+      <span>↗</span>
+    </a>
   </main>
 
   <!-- 4. 하단 푸터 -->
@@ -784,6 +846,71 @@
       .map(b => `<span class="bday-chip">🎂 ${b.name} <span class="bday-date">(${b.month}.${b.day})</span></span>`)
       .join("");
 
+    // 익명 기도제목 (함께 기도해요) 로직
+    const DEFAULT_PRAYERS = [
+      { text: "다가오는 겨울수련회와 청년부 공동체를 위해 함께 기도해 주세요 🙏", time: "기본 안내" }
+    ];
+
+    function getPrayers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("woncheon_prayers") || "null");
+        return Array.isArray(saved) && saved.length > 0 ? saved : DEFAULT_PRAYERS;
+      } catch (e) {
+        return DEFAULT_PRAYERS;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function renderPrayerPreview() {
+      const list = getPrayers().slice(0, 2);
+      document.getElementById("pray-preview-list").innerHTML = list.map(p => `
+        <div class="pray-preview-item">
+          <span>${escapeHtml(p.text)}</span>
+          <span class="pray-preview-time">${escapeHtml(p.time)}</span>
+        </div>
+      `).join("");
+    }
+    renderPrayerPreview();
+
+    function openPrayerModal() {
+      const listHtml = getPrayers().map(p => `
+        <div class="pray-board-item">
+          <div class="pray-board-text">${escapeHtml(p.text)}</div>
+          <div class="pray-board-meta">익명 · ${escapeHtml(p.time)}</div>
+        </div>
+      `).join("");
+
+      openModal("함께 기도해요", `
+        <div class="pray-input-wrap">
+          <textarea id="pray-input" class="pray-textarea" rows="3" maxlength="50" placeholder="내 기도제목 남기기 (익명)" oninput="document.getElementById('pray-count').innerText = this.value.length + '/50'"></textarea>
+          <div class="pray-form-row">
+            <span class="pray-char-count" id="pray-count">0/50</span>
+            <button class="btn-pray-submit" onclick="submitPrayer()">익명으로 올리기</button>
+          </div>
+        </div>
+        <div id="pray-board-list">${listHtml}</div>
+      `);
+    }
+
+    function submitPrayer() {
+      const input = document.getElementById("pray-input");
+      const text = (input.value || "").trim();
+      if (!text) {
+        alert("기도제목을 입력해 주세요.");
+        return;
+      }
+      const dNow = new Date();
+      const timeStr = `${dNow.getMonth() + 1}.${dNow.getDate()} ${String(dNow.getHours()).padStart(2,'0')}:${String(dNow.getMinutes()).padStart(2,'0')}`;
+      const saved = getPrayers().filter(p => p.time !== "기본 안내");
+      saved.unshift({ text: text.slice(0, 50), time: timeStr });
+      localStorage.setItem("woncheon_prayers", JSON.stringify(saved));
+      renderPrayerPreview();
+      openPrayerModal();
+    }
+
     // 모달 제어
     function openModal(title, html) {
       document.getElementById("modal-title").innerText = title;
@@ -825,13 +952,6 @@
       }
 
       openModal(`2027년 ${month}월 청년부 일정 · 섬김이`, html);
-    }
-    function openQuizModal() {
-      openModal("주중 말씀 복습 퀴즈", `
-        <p style="font-size:14px;font-weight:700;margin-bottom:10px;">Q. 2026년 원천교회 청년부 주제말씀은 어디일까요?</p>
-        <button class="drive-link" style="width:100%;cursor:pointer;" onclick="alert('아쉽습니다! 다시 도전해 보세요.')">1) 마태복음 5:14</button>
-        <button class="drive-link" style="width:100%;cursor:pointer;" onclick="alert('정답입니다! 이사야 43장 19절 🙌')">2) 이사야 43:19</button>
-      `);
     }
   </script>
 </body>
