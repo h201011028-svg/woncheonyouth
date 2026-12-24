@@ -290,6 +290,23 @@
     .install-subhead {
       font-size: 12.5px; font-weight: 800; color: #374151; margin: 12px 0 6px;
     }
+    .btn-copy-url {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy-url:active {
+      background: #dbeafe;
+    }
 
     /* 기도제목 업로드 폼 */
     .pray-input-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
@@ -586,11 +603,36 @@
       openModal(`2027년 ${month}월 청년부 일정 · 섬김이`, html);
     }
 
+    function copyAppUrl(btn) {
+      const url = "https://woncheonyouth.vercel.app";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          btn.innerText = "✅ 주소 복사 완료!";
+          setTimeout(() => (btn.innerText = "📋 주소 복사하기"), 2000);
+        });
+      } else {
+        const temp = document.createElement("textarea");
+        temp.value = url;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        btn.innerText = "✅ 주소 복사 완료!";
+        setTimeout(() => (btn.innerText = "📋 주소 복사하기"), 2000);
+      }
+    }
+
     function openInstallModal(os = 'android') {
       const isAndroid = os === 'android';
       const androidContent = `
         <div class="install-subhead">크롬(Chrome) 브라우저</div>
-        <div class="install-step"><span class="step-num">1</span><div><strong>크롬(Chrome)</strong>으로 이 페이지를 엽니다.</div></div>
+        <div class="install-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>크롬(Chrome)</strong>으로 이 페이지를 엽니다.<br/>
+            <button class="btn-copy-url" onclick="copyAppUrl(this)">📋 주소 복사하기</button>
+          </div>
+        </div>
         <div class="install-step"><span class="step-num">2</span><div>오른쪽 위 <strong>⋮(더보기)</strong> 버튼을 누릅니다.</div></div>
         <div class="install-step"><span class="step-num">3</span><div><strong>설치 및 바로가기 만들기</strong> → <strong>설치</strong>(또는 홈 화면에 추가)를 누릅니다.</div></div>
         <div class="install-subhead">삼성 인터넷 브라우저</div>
@@ -599,7 +641,13 @@
       `;
       const iosContent = `
         <div class="install-subhead">Safari(사파리) 브라우저</div>
-        <div class="install-step"><span class="step-num">1</span><div>반드시 <strong>Safari</strong>로 이 페이지를 엽니다.</div></div>
+        <div class="install-step">
+          <span class="step-num">1</span>
+          <div>
+            반드시 <strong>Safari</strong>로 이 페이지를 엽니다.<br/>
+            <button class="btn-copy-url" onclick="copyAppUrl(this)">📋 주소 복사하기</button>
+          </div>
+        </div>
         <div class="install-step"><span class="step-num">2</span><div>화면 하단의 <strong>공유 버튼(네모 위 화살표)</strong>을 누릅니다.</div></div>
         <div class="install-step"><span class="step-num">3</span><div>아래로 내려 <strong>홈 화면에 추가</strong>를 선택합니다.</div></div>
         <div class="install-step"><span class="step-num">4</span><div><strong>웹 앱으로 열기</strong>가 켜져 있는지 확인하고 오른쪽 위 <strong>추가</strong>를 누르면 완료!</div></div>
