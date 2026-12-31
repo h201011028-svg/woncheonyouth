@@ -348,7 +348,7 @@
   <!-- 1. 오늘의 말씀 인트로 화면 -->
   <div id="intro-screen" onclick="closeIntro()">
     <div class="intro-top">
-      <span id="intro-date">2026. 12. 24</span>
+      <span id="intro-date">2026. 12. 31</span>
       <span>원천교회 청년부</span>
     </div>
     <div class="intro-center">
@@ -410,7 +410,7 @@
         </div>
         <div class="servant-box">
           <div class="servant-role">성경봉독</div>
-          <div class="servant-name">교역자</div>
+          <div class="servant-name">기도자</div>
         </div>
       </div>
     </section>
@@ -546,25 +546,37 @@
       ]
     };
 
-    const PASSAGES = {
-      "default": {
-        ref: "이사야 43:19 (새번역)",
-        shortText: "보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다.",
-        shortRef: "— 이사야 43:19",
-        msg: "새로운 도전, 믿음으로 한 걸음 더 나아가는 원천 청년부가 되길 소망합니다.",
-        full: `19. 보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다.`
-      }
+    let todayData = {
+      ref: "이사야 43:19 (새번역)",
+      shortText: "보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다.",
+      shortRef: "— 이사야 43:19",
+      msg: "새로운 도전, 믿음으로 한 걸음 더 나아가는 원천 청년부가 되길 소망합니다.",
+      full: "19. 보라, 내가 이제 새 일을 하려고 한다. 이 일이 이미 드러나고 있는데, 너희가 알지 못하겠느냐? 내가 광야에 길을 내고, 사막에 강을 내겠다."
     };
 
     const now = new Date();
     const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
     const dateKey = `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const todayData = PASSAGES[dateKey] || PASSAGES["default"];
 
-    document.getElementById("intro-date").innerText = `${y}. ${String(m).padStart(2,'0')}. ${String(d).padStart(2,'0')}`;
-    document.getElementById("intro-verse-text").innerText = todayData.shortText;
-    document.getElementById("intro-verse-ref").innerText = todayData.shortRef;
-    document.getElementById("intro-msg").innerText = todayData.msg;
+    function applyTodayVerse(data) {
+      todayData = data;
+      document.getElementById("intro-date").innerText = `${y}. ${String(m).padStart(2,'0')}. ${String(d).padStart(2,'0')}`;
+      document.getElementById("intro-verse-text").innerText = todayData.shortText;
+      document.getElementById("intro-verse-ref").innerText = todayData.shortRef;
+      document.getElementById("intro-msg").innerText = todayData.msg;
+    }
+
+    // 기본 말씀 먼저 표시 후, passages_2027.json에서 오늘 날짜 말씀 자동 로드
+    applyTodayVerse(todayData);
+    fetch("/passages_2027.json")
+      .then(res => res.json())
+      .then(allPassages => {
+        if (allPassages[dateKey]) {
+          applyTodayVerse(allPassages[dateKey]);
+        }
+      })
+      .catch(err => console.log("오늘의 말씀 로드 실패:", err));
+
     if (localStorage.getItem("hideIntroDate") === dateKey) document.getElementById("intro-screen").style.display = "none";
 
     function closeIntro() { document.getElementById("intro-screen").style.display = "none"; }
